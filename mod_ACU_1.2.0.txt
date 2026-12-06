@@ -1,0 +1,182 @@
+1.2.0 changes
+
+...\ac_hooks\hooks\entity\world\player_party.nut
+...\ac_hooks\hooks\contracts\contracts\arena_contract.nut
+Cleaned up the party strength hooks so they no longer add a parameter, which removes two warnings from the log. No change in game
+
+...\scripts\!mods_preload\mod_ACU.nut
+Now requires Legends 20.0.0
+
+...\ac_hooks\hooks\items\misc\legend_beast_essence_item.nut < new
+With Magic Concept (or Legends 19.6), using a beast essence on your own pet of the same beast makes it a champion, if it is not one already
+
+...\scripts\companions\companions_library.nut
+...\scripts\companions\types\companions_kraken.nut < new
+...\scripts\companions\types\companions_kraken_tentacle.nut < new
+...\scripts\companions\player\companions_tame.nut
+...\scripts\companions\onequip\companions_leash.nut
+...\ac_hooks\config\ac_base.nut
+Krakens can now be tamed. An unleashed kraken stays rooted in place and spawns tentacles that fight for it, and it can be leashed again even though it is rooted
+
+...\scripts\!mods_preload\mod_ACU.nut
+...\scripts\companions\companions_quirks.nut
+...\ac_hooks\config\ac_base.nut
+...\ac_hooks\hooks\entity\tactical\enemies\unhold.nut < deleted
+...\ac_hooks\hooks\entity\tactical\enemies\legend_rock_unhold.nut < deleted
+...\ac_hooks\hooks\entity\tactical\enemies\unhold_bog.nut < deleted
+...\ac_hooks\hooks\entity\tactical\enemies\unhold_frost.nut < deleted
+Removed PTR compatibility as the mod is defunct
+
+...\ac_hooks\config\ac_base.nut
+With Magic Concept installed, Basilisk Drone companions also get Stomp, Aim For The Head and Preening, and Basilisk Sentry companions get Paralysing Poison, Aim For The Head and Preening
+
+...\scripts\!mods_preload\mod_ACU.nut
+Now requires vanilla 1.5.2.3, MSU 1.9.0 and Legends 19.5.0-alpha1
+Added the missing comma in the queue
+
+...\ac_hooks\hooks\skills\actives\legend_drums_of_life_skill.nut < deleted
+...\ac_hooks\hooks\skills\actives\legend_drums_of_war_skill.nut < deleted
+...\ac_hooks\hooks\skills\actives\legend_prayer_of_life_skill.nut < deleted
+Legends removed these three skills
+
+...\ac_hooks\hooks\skills\actives\legend_prayer_of_faith_skill.nut
+The hook now calls the Legends version and then blesses allied companions next to the user, instead of replacing the skill
+
+...\scripts\skills\racial\legend_rock_unhold_racial.nut < deleted
+This was a copy of the Legends file and overwrote it, the Legends version is used now
+
+...\ac_hooks\config\ac_backgrounds.nut < new
+...\scripts\skills\backgrounds\beast_tamer_background.nut
+Legends keeps hiring data, attributes and camp and terrain modifiers in its background definitions, so Beast Tamer is registered there
+Hunting is now Cooking, matching the Legends name
+Gender is rolled with the Legends function, the GenderEquality setting was removed
+Changed pickArmor and pickHelmet from ::Const.World.Common to ::Legends.Items
+Changed perk_legend_dogwhisperer to perk_legend_dog_whisperer
+
+...\ac_hooks\config\ac_base.nut
+...\scripts\companions\companions_quirks.nut
+Changed perk_bloody_harvest to perk_legend_bloody_harvest, perk_legend_levitation to perk_legend_levitate and perk_legend_double_strike to perk_legend_flux
+Removed the perks Legends no longer has: Composure, Debilitate, Forceful Swing, Ironside, Poison Immunity, Prepare Bleed, Prepare Graze, Push, Relax, Shield Push, Shield Skill and Taste the Pain
+
+...\ac_hooks\hooks\entity\world\player_party.nut
+...\ac_hooks\hooks\states\tactical_state.nut
+...\scripts\companions\onequip\companions_unleash.nut
+Changed perk.legend_packleader to perk.legend_pack_leader and perk.legend_dogwhisperer to perk.legend_dog_whisperer, matching the Legends IDs
+
+...\scripts\companions\companions_library.nut
+...\scripts\companions\onequip\companions_raise.nut
+Changed legend_possession_skill to legend_possess_undead_skill and legend_possession_effect to legend_possessed_effect
+Removed background.legend_commander_druid and background.legend_ranger from the beast masters, neither exists
+
+...\scripts\companions\player\companions_tame.nut
+Changed effects.legend_dazed to effects.dazed
+
+...\ac_hooks\hooks\skills\actives\legend_skin_ghoul_swallow_whole_skill.nut
+...\ac_hooks\hooks\skills\actives\swallow_whole_skill.nut
+Changed BanditWarlord to LegendRobberBaron
+Removed the SwallowedKill variable from the skin ghoul hook, it is inherited from swallow_whole_skill and the class has no member table to add it to
+
+...\scripts\skills\actives\legend_demon_shadows_skill.nut
+Changed onApplyFirefield to onApplyFire and alp_shadow to legend_alp_shadow
+
+...\scripts\companions\types\companions_sighthound.nut < new
+...\scripts\companions\companions_library.nut
+...\ac_hooks\config\ac_base.nut
+...\ac_hooks\hooks\items\misc\wardog_armor_upgrade_item.nut
+Added the Legends sighthound and armored sighthound as companions, they had no entry and showed up as an empty item
+The wardog armor upgrade now also works on a sighthound
+The Legends cat and catapult items are left as Legends made them, they are not companions
+
+...\scripts\companions\types\companions_hyena_enraged.nut < new
+...\scripts\companions\types\companions_spider_cluster.nut < new
+...\gfx\skills\hyena_07_ac.png < new
+...\gfx\skills\hyena_07_sw_ac.png < new
+...\gfx\skills\hyena_08_ac.png < new
+...\gfx\skills\hyena_08_sw_ac.png < new
+...\gfx\skills\spider_cluster_01_ac.png < new
+...\gfx\skills\spider_cluster_01_sw_ac.png < new
+...\gfx\ui\items\tools\hyena_07_ac.png < new
+...\gfx\ui\items\tools\hyena_08_ac.png < new
+...\gfx\ui\items\tools\spider_cluster_01_ac.png < new
+...\scripts\companions\companions_library.nut
+...\ac_hooks\config\ac_base.nut
+...\scripts\companions\player\companions_tame.nut
+Added the Legends enraged hyena and hatchling cluster as companions, both can be tamed
+The icons are made from the Legends sprites
+
+...\scripts\companions\companions_library.nut
+...\ac_hooks\config\ac_base.nut
+Reordered the companion types so related beasts sit together, this changes the type numbers and needs a new save
+DamageType now lists every type by name instead of comparing type numbers
+
+...\ac_hooks\config\ac_base.nut
+The vanilla dog and wolf items now get their companion type when they are created
+Fixed the vanilla armored wardog from a fortified outpost or kennel showing up as an empty item
+
+...\ac_hooks\config\ac_base.nut
+Legends removed the Strength in Numbers perk, the basilisk sentry companion gets Backstabber in its place
+
+...\scripts\companions\companions_library.nut
+The warbear and white wolf companions pointed at skill icons that do not exist, they use the Legends unleash icons now
+The white wolf companion pointed at item icons that do not exist, it uses the Legends white wolf icons now and shows its variant
+Fixed the file names of the basilisk drone and sentry sounds
+
+...\ac_hooks\hooks\entity\tactical\tactical_entity_manager.nut < new
+...\ac_hooks\hooks\skills\actives\swallow_whole_skill.nut
+...\ac_hooks\hooks\skills\actives\legend_skin_ghoul_swallow_whole_skill.nut
+An enemy that is still swallowed by a companion when the battle is won now dies next to the companion, it drops its gear, counts as a kill and no longer stays alive in its party
+Removed the SwallowedKill list and the onCombatFinished hook that were meant to do this, they never ran for a companion
+
+...\ac_hooks\hooks\entity\tactical\enemies\legend_skin_ghoul.nut
+The skin ghoul looked for its swallow skill under the Nachzehrer ID, it uses the Legends ID now
+
+...\scripts\companions\onequip\companions_leash.nut
+A companion can not be leashed while it has someone swallowed
+
+...\scripts\companions\onequip\companions_leash.nut
+...\ac_hooks\hooks\skills\actives\swallow_whole_skill.nut
+...\ac_hooks\hooks\skills\actives\legend_skin_ghoul_swallow_whole_skill.nut
+A leashed companion is now taken out of the turn order and the entity list by hand, a companion that was leashed while it still had to act could freeze the battle
+A swallowed enemy is taken out of the entity list the same way
+
+...\scripts\skills\backgrounds\beast_tamer_background.nut
+No longer sets the Enemy tree minimum, Legends is removing the Enemy perk category
+
+...\scripts\companions\types\companions_rock_unhold.nut
+...\scripts\companions\types\companions_demon_alp.nut
+...\scripts\companions\player\companions_tame.nut
+...\scripts\companions\companions_library.nut
+...\gfx\ui\items\tools\rock_unhold_01_ac.png
+...\gfx\ui\items\tools\rock_unhold_02_ac.png < new
+...\gfx\ui\items\tools\rock_unhold_03_ac.png < new
+...\gfx\ui\items\tools\demon_alp_01_ac.png
+...\gfx\ui\items\tools\demon_alp_02_ac.png
+...\gfx\ui\items\tools\demon_alp_03_ac.png
+...\gfx\skills\rock_unhold_01_ac.png and _sw
+...\gfx\skills\rock_unhold_02_ac.png and _sw < new
+...\gfx\skills\rock_unhold_03_ac.png and _sw < new
+...\gfx\skills\demon_alp_01_ac.png, 02, 03 and their _sw
+The Rock Unhold and Demon Alp companions use the new Legends art, the Demon Alp asked for a head sprite Legends no longer has
+The Rock Unhold companion has the three Legends looks (plains, snow, swamp) and a tamed one keeps the look it had
+The Demon Alp companion uses the three new heads
+Their item and skill icons are made from the new heads
+
+...\scripts\companions\onequip\companions_unleash.nut
+...\ac_hooks\config\ac_base.nut
+...\ac_hooks\hooks\entity\tactical\actor.nut
+Companions get the two effects of the Legends Dog Breeder profession, which only reached the Legends animals: 20% more hitpoints when unleashed, and a chance to survive when downed without a fatality
+A companion that survives this way keeps its item, is out for the rest of the battle and comes back with 99% wounds
+
+...\ac_hooks\config\ac_backgrounds.nut
+...\scripts\skills\backgrounds\beast_tamer_background.nut
+Beast Tamers now have their own Legends profession tree entry, they start with Dog Breeder and can learn Favoured Enemy: Beasts
+
+...\ac_hooks\config\ac_base.nut
+...\scripts\companions\onequip\companions_unleash.nut
+Fixed the game freezing when a companion with a tail (Lindwurm, Stollwurm) was unleashed with nobody left to act after its handler that round
+
+...\ac_hooks\hooks\skills\skill.nut < new
+...\ac_hooks\hooks\ai\tactical\agent.nut < new
+...\ac_hooks\hooks\entity\tactical\actor.nut
+Companions can no longer hit their own side: area attacks like the tail slams of the Lindwurm or the claws of the Skin Ghoul pass over allies, and a missed shot is not diverted onto one
+Companions controlled by the AI no longer hold back an attack because an ally is in the way
