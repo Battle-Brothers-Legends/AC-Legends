@@ -20,6 +20,8 @@
 ::modAccessoryCompanions.HooksMod.queue(">mod_msu",">mod_legends",">mod_nggh_magic_concept",">mod_world_editor_legends",">mod_item_spawner",">mod_sellswords", ">mod_PoV", function()
 {
 	::modAccessoryCompanions.Mod <- ::MSU.Class.Mod(::modAccessoryCompanions.ID, ::modAccessoryCompanions.Version, ::modAccessoryCompanions.Name);
+	::modAccessoryCompanions.Mod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.GitHub, "https://github.com/Battle-Brothers-Legends/AC-Legends");
+	::modAccessoryCompanions.Mod.Registry.setUpdateSource(::MSU.System.Registry.ModSourceDomain.GitHub);
 	::modAccessoryCompanions.Mod.Debug.setFlag("debug", true)
 
 	local page = ::modAccessoryCompanions.Mod.ModSettings.addPage("General");
