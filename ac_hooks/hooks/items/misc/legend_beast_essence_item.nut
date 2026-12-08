@@ -1,4 +1,4 @@
-// With the essence system (Magic Concept on 19.5, Legends from 19.6) an essence used on a pet of the same beast makes it a champion
+// With the essence system (Magic Concept, or Legends from 20.1.x) an essence used on a pet of the same beast makes it a champion
 if (!("Legends" in ::getroottable()) || !("Essence" in ::Legends))
 	return;
 
