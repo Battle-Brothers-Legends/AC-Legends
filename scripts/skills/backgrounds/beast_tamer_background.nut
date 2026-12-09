@@ -78,6 +78,48 @@ this.beast_tamer_background <- this.inherit("scripts/skills/backgrounds/characte
 		return ::Legends.Backgrounds.getStats(::Legends.Background.BeastTamer);
 	}
 
+	function getTooltip()
+	{
+		local ret = this.character_background.getTooltip();
+		local bonus = 0.0;
+
+		foreach (beastmaster in this.Const.Companions.BeastMasters)
+		{
+			if (beastmaster[0] == this.m.ID)
+				bonus = beastmaster[1];
+		}
+
+		local tameChance = ::modAccessoryCompanions.TameChance;
+		local isOrigin = ("Assets" in this.World) && this.World.Assets != null && this.World.Assets.getOrigin() != null && this.World.Assets.getOrigin().getID() == "scenario.beast_tamers";
+		local green = "[color=" + this.Const.UI.Color.PositiveValue + "]";
+
+		ret.push({
+			id = 11,
+			type = "text",
+			icon = "ui/icons/special.png",
+			text = "Has a base taming chance of " + green + (tameChance + bonus * 100) + "[/color] instead of " + tameChance
+		});
+
+		if (this.getContainer() != null)
+		{
+			ret.push({
+				id = 12,
+				type = "text",
+				icon = "ui/icons/xp_received.png",
+				text = "Companions of this character gain " + green + "+" + this.Math.round(bonus * (10 + this.getContainer().getActor().getLevel()) * 100) + "%[/color] experience, this grows with the level of the character"
+			});
+		}
+
+		ret.push({
+			id = 13,
+			type = "text",
+			icon = "ui/icons/bravery.png",
+			text = "Companions unleashed by this character start out Confident"
+		});
+
+		return ret;
+	}
+
 	function onAdded()
 	{
 		if (::mods_getRegisteredMod("mod_sellswords") != null)

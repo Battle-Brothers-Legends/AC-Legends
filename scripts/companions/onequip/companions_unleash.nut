@@ -198,8 +198,9 @@ this.companions_unleash <- this.inherit("scripts/skills/skill", {
 
 		this.m.IsUsed = true;
 		this.m.IsHidden = this.isUsed();
+		// the leash belongs to the companion in the accessory slot, one from the bags has none
 		local leash = this.getContainer().getActor().getSkills().getSkillByID("actives.leash_companion");
-		if (leash != null)
+		if (leash != null && leash.getItem() != null && !leash.getItem().isNull() && leash.getItem().getInstanceID() == this.m.Item.getInstanceID())
 			leash.m.IsHidden = !this.m.Item.isUnleashed();
 		return true;
 	}

@@ -52,7 +52,7 @@
 							{
 								local mult = 0.75;
 								if (companion.m.Quirks.find("scripts/skills/racial/champion_racial") != null)
-									mult = 1.5;
+									mult = 1.1;
 
 								if (companion.getType() == this.Const.Companions.TypeList.Nacho && companion.m.Level >= 9)
 									companionsStrength += count + (this.Const.Companions.Library[companion.getType()].PartyStrength + 22.0) * this.pow(companion.m.Level, 0.17) * mult;

@@ -122,6 +122,21 @@ local mod_AC_foundation = function(o)
 			}
 		}
 
+		o.isAllowedInBag <- function()
+		{
+			return true;
+		}
+
+		o.isChangeableInBattle <- function()
+		{
+			local container = this.getContainer();
+
+			if (container == null || !("getActor" in container) || container.getActor() == null)
+				return !this.Tactical.isActive();
+
+			return ::Legends.Perks.has(container.getActor(), ::Legends.Perk.LegendPackLeader);
+		}
+
 		o.getType <- function()
 		{
 			return this.m.Type;
@@ -1192,6 +1207,47 @@ local mod_AC_foundation = function(o)
 				this.m.IsDroppedAsLoot = false;
 		}
 
+		// with Pack Leader every companion in the bags gets its own unleash skill
+		o.onPutIntoBag <- function()
+		{
+			local container = this.getContainer();
+
+			if (this.m.Type == null || container == null || container.getActor() == null || !::Legends.Perks.has(container.getActor(), ::Legends.Perk.LegendPackLeader))
+				return;
+
+			local script = this.Const.Companions.Library[this.m.Type].Unleash.Script;
+
+			if (script != "scripts/companions/onequip/companions_unleash")
+				return;
+
+			local unleash = this.new(script);
+			unleash.m.ID = "actives.unleash_companion_bag_" + this.getInstanceID();
+			unleash.setItem(this);
+			unleash.applyCompanionModification();
+			this.m.Skill = this.WeakTableRef(unleash);
+			this.addSkill(unleash);
+		}
+
+		// the tile the character died on, or a free one next to it when another companion already took that
+		o.findReleaseTile <- function(_onTile)
+		{
+			if (_onTile.IsEmpty)
+				return _onTile;
+
+			for (local i = 0; i < 6; i = ++i)
+			{
+				if (!_onTile.hasNextTile(i))
+					continue;
+
+				local tile = _onTile.getNextTile(i);
+
+				if (tile.IsEmpty && this.Math.abs(tile.Level - _onTile.Level) <= 1)
+					return tile;
+			}
+
+			return null;
+		}
+
 		o.onCombatFinished <- function()
 		{
 			// a companion that was downed but kept alive by a Dog Breeder is still its entity here and comes back barely standing
@@ -1223,6 +1279,11 @@ local mod_AC_foundation = function(o)
 		{
 			if (this.m.Type != null && !this.isUnleashed() && _onTile != null && this.getScript() != null && this.Const.Companions.Library[this.m.Type].Unleash.onActorDied)
 			{
+				_onTile = this.findReleaseTile(_onTile);
+
+				if (_onTile == null)
+					return;
+
 				local entity = this.spawnCompanion(_onTile);
 				entity.setItem(this);
 				entity.setName(this.getName());
@@ -1231,6 +1292,14 @@ local mod_AC_foundation = function(o)
 				entity.applyCompanionScaling();
 				::Legends.Professions.onAnimalDeployed(entity, this);
 				entity.m.IsSummoned = true;
+
+				if (this.m.Level >= ::modAccessoryCompanions.MinimumLevelToBePlayerControlled && entity.getFaction() == this.Const.Faction.PlayerAnimals)
+				{
+					entity.m.IsControlledByPlayer = true;
+					entity.setAIAgent(this.new("scripts/ai/tactical/player_agent"));
+					entity.m.AIAgent.setActor(entity);
+				}
+
 				this.setEntity(entity);
 
 				if (this.getArmorScript() != null)
@@ -1648,3 +1717,13 @@ local mod_AC_foundation = function(o)
 }
 
 ::mods_hookDescendants("items/accessory/accessory", mod_AC_foundation);
+
+// Legends only asks for Pack Leader when a wardog or warhound goes into the bags, here every companion needs it
+local isWarhoundAllowedIntoBags = ::Legends.Items.isWarhoundAllowedIntoBags;
+::Legends.Items.isWarhoundAllowedIntoBags = function( _item, _entity )
+{
+	if (_item != null && "setType" in _item)
+		return ::Legends.Perks.has(_entity, ::Legends.Perk.LegendPackLeader);
+
+	return isWarhoundAllowedIntoBags(_item, _entity);
+}
