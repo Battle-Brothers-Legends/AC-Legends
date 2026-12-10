@@ -1,7 +1,7 @@
 ::modAccessoryCompanions <- {
 	ID = "mod_ACU",
 	Name = "Accessory Companions Updated",
-	Version = "1.2.3",
+	Version = "1.2.4",
 	TameChance = 5,
 	MinimumLevelToBePlayerControlled = 11,
 	PlayerCompanionsStrength = 0,
