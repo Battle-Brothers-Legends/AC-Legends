@@ -131,7 +131,7 @@ local mod_AC_foundation = function(o)
 		{
 			local container = this.getContainer();
 
-			if (container == null || !("getActor" in container) || container.getActor() == null)
+			if (container == null || container.isNull() || container.getActor() == null || container.getActor().isNull())
 				return !this.Tactical.isActive();
 
 			return ::Legends.Perks.has(container.getActor(), ::Legends.Perk.LegendPackLeader);
@@ -1213,6 +1213,9 @@ local mod_AC_foundation = function(o)
 			local container = this.getContainer();
 
 			if (this.m.Type == null || container == null || container.getActor() == null || !::Legends.Perks.has(container.getActor(), ::Legends.Perk.LegendPackLeader))
+				return;
+
+			if (this.m.SkillPtrs.len() != 0)
 				return;
 
 			local script = this.Const.Companions.Library[this.m.Type].Unleash.Script;

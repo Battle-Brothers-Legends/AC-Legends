@@ -40,4 +40,15 @@
 				kAcc.addXP(XPkiller);
 	}
 
+	q.onDeserialize = @(__original) function(_in)
+	{
+		__original(_in);
+
+		foreach (item in this.getItems().getAllItemsAtSlot(this.Const.ItemSlot.Bag))
+		{
+			if (item != null && "setType" in item)
+				item.onPutIntoBag();
+		}
+	}
+
 });
