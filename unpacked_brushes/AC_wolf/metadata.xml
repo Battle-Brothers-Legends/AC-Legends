@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<brush name="gfx/AC_wolf.png" version="17" b1="2" b5="0">
+  <sprite id="bust_wolf_01_armor_01" offsetY="35" ic="FF212748" width="104" height="142" img="armor\bust_wolf_01_armor_01.png" left="-37.0" right="33.0" top="-33.0" bottom="27.0" />
+  <sprite id="bust_wolf_01_armor_01_damaged" offsetY="35" ic="FF202645" width="104" height="142" img="armor\bust_wolf_01_armor_01_damaged.png" left="-37.0" right="33.0" top="-33.0" bottom="27.0" />
+  <sprite id="bust_wolf_01_armor_02" offsetY="35" ic="FF2D3445" width="104" height="142" img="armor\bust_wolf_01_armor_02.png" left="-37.0" right="31.0" top="-32.0" bottom="24.0" />
+  <sprite id="bust_wolf_01_armor_02_damaged" offsetY="35" ic="FF2C3243" width="104" height="142" img="armor\bust_wolf_01_armor_02_damaged.png" left="-37.0" right="31.0" top="-33.0" bottom="27.0" />
+</brush>
