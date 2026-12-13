@@ -26,9 +26,9 @@
 
 	local page = ::modAccessoryCompanions.Mod.ModSettings.addPage("General");
 	page.addTitle("TitleTaming", "Taming");
-	local settingTameChance = page.addRangeSetting("TameChance", 5, 1, 100, 1.0, "Taming chance", "General chance of taming companion");
 	local settingACTameAP = page.addRangeSetting("skill_tame_ap", 6, 1, 9, 1, "AP cost of Tame skill");
 	local settingACTameFat = page.addRangeSetting("skill_tame_fat", 30, 1, 50, 1, "Fatigue cost of Tame skill");
+	local settingTameChance = page.addRangeSetting("TameChance", 5, 1, 100, 1.0, "Taming chance", "General chance of taming companion");
 	page.addDivider("DividerTaming");
 	page.addTitle("TitleCompanions", "Player Companions");
 	local settingMinimumLevelToBePlayerControlled = page.addRangeSetting("MinimumLevelToBePlayerControlled", 11, 1, 99, 1.0, "Minimum Level To Be Player Controlled", "Minimum level of companion when in becomes player controllable");
@@ -36,9 +36,9 @@
 	page.addDivider("DividerCompanions");
 	page.addTitle("TitleEnemyAC", "Enemy Companions");
 	local settingIsEnableEnemyAC = page.addBooleanSetting("EnableEnemyAC", false, "Enable Enemy AC", "When checked some enemy humans have their companions with them in battle.");
+	local settingIsEnableTamingEnemyAC = page.addBooleanSetting("isEnableTamingEnemyAC", false, "Enable Taming Enemy AC", "When checked enemy companions can be tamed.");
 	local settingEnemyACchanceMult = page.addRangeSetting("EnemyACchanceMultiplier", 10, 0, 40, 1.0, "Enemy AC Chance Multiplier divided by 10", "Enemy AC Chance Multiplier divided by 10");
 	local settingACOnlyPartyStrengthMultiplier = page.addRangeSetting("ACOnlypartyStrengthMultiplier", 10, 0, 100, 1.0, "Multiplier for party strength of enemy AC divided by 10", "Multiplier for party strength of enemy AC divided by 10");
-	local settingIsEnableTamingEnemyAC = page.addBooleanSetting("isEnableTamingEnemyAC", false, "Enable Taming Enemy AC", "When checked enemy companions can be tamed.");
 
 	settingIsEnableTamingEnemyAC.addCallback(function(_value) { ::modAccessoryCompanions.isEnableTamingEnemyAC = _value; });
 	settingIsEnableEnemyAC.addCallback(function(_value) { ::modAccessoryCompanions.isEnableEnemyAC = _value; });
