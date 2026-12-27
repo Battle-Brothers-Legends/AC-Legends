@@ -1291,7 +1291,8 @@ local mod_AC_foundation = function(o)
 				entity.setItem(this);
 				entity.setName(this.getName());
 				entity.setVariant(this.getVariant());
-				entity.setFaction(this.getContainer().getActor().getFaction() == this.Const.Faction.Player ? this.Const.Faction.PlayerAnimals : this.getContainer().getActor().getFaction());
+				local faction = this.getContainer().getActor().getActorFactionForAC();
+				entity.setFaction(faction == this.Const.Faction.Player ? this.Const.Faction.PlayerAnimals : faction);
 				entity.applyCompanionScaling();
 				::Legends.Professions.onAnimalDeployed(entity, this);
 				entity.m.IsSummoned = true;
