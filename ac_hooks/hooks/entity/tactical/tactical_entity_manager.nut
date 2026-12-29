@@ -1,6 +1,8 @@
 ::modAccessoryCompanions.HooksMod.hook("scripts/entity/tactical/tactical_entity_manager", function( q ) {
 
-	// an enemy that is still inside a companion when the last other enemy is gone gets digested, otherwise it would outlive the battle
+	if (q.contains("digestSwallowedEnemies"))
+		return;
+
 	q.checkCombatFinished = @(__original) function( _forceFinish = false )
 	{
 		if (!_forceFinish && !this.m.IsCombatFinished && !this.m.Busy && this.getHostilesNum() == 0 && this.getInstancesOfFaction(this.Const.Faction.Player).len() != 0)
