@@ -37,7 +37,7 @@ this.companions_rock_unhold <- this.inherit("scripts/entity/tactical/enemies/leg
 	{
 		// the three looks Legends has for the rock unhold: 1 plains, 2 snow, 3 swamp
 		local looks = ["grass", "winter", "swamp"];
-		local brush = "bust_" + looks[this.Math.max(1, this.Math.min(looks.len(), _v)) - 1] + "_rockhold";
+		local brush = "bust_unhold_rock_" + looks[this.Math.max(1, this.Math.min(looks.len(), _v)) - 1];
 		this.getSprite("body").setBrush(brush + "_body_01");
 		this.getSprite("head").setBrush(brush + "_head_01");
 		this.getSprite("injury").setBrush(brush + "_injured");
